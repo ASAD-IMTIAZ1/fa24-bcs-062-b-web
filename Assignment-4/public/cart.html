@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Nike Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="catalogue.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container-fluid navbar-main-div">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/nike-4-logo-svgrepo-com.svg" alt="Nike logo" id="NavLogo">
+            </a>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">Men</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Women</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Kids</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Jordan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">NikeSKIMS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Sport</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Sportswear</a></li>
+                </ul>
+            </div>
+            <form class="search-form" role="search">
+                <input class="form-control search-input" type="search" placeholder="Search" aria-label="Search">
+            </form>
+            <a class="cart-link" href="cart.html" aria-label="View shopping cart">
+                <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 7V6a6 6 0 0 1 12 0v1h3l-1 14H4L3 7h3Zm2 0h8V6a4 4 0 0 0-8 0v1Z" fill="currentColor"/>
+                </svg>
+                <span id="cart-count">0</span>
+            </a>
+            <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="cart-page">
+        <h1>Your Cart</h1>
+
+        <div class="cart-layout">
+            <section class="cart-items" id="cart-items" aria-live="polite"></section>
+
+            <aside class="checkout-panel">
+                <h2>Checkout</h2>
+                <form id="checkout-form" novalidate>
+                    <label for="customer-name">Name</label>
+                    <input id="customer-name" name="name" type="text" autocomplete="name" required>
+                    <p class="field-error" id="name-error"></p>
+
+                    <label for="customer-email">Email</label>
+                    <input id="customer-email" name="email" type="email" autocomplete="email" required>
+                    <p class="field-error" id="email-error"></p>
+
+                    <label for="customer-phone">Phone</label>
+                    <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required>
+                    <p class="field-error" id="phone-error"></p>
+
+                    <label for="customer-address">Address</label>
+                    <textarea id="customer-address" name="address" rows="3" autocomplete="street-address" required></textarea>
+                    <p class="field-error" id="address-error"></p>
+
+                    <div class="cart-total-row">
+                        <span>Total</span>
+                        <strong id="cart-total">$0.00</strong>
+                    </div>
+
+                    <button type="submit" class="checkout-button">Place Order</button>
+                    <p class="form-success" id="checkout-success" aria-live="polite"></p>
+                </form>
+            </aside>
+        </div>
+    </main>
+
+    <div class="footer-section">
+        <article class="footer-article">
+            <h5 class="footer-column">Resources</h5>
+            <p>Gift Cards Corporate Sales Find a Store Memberships Product News Magazine Site Feedback</p>
+        </article>
+        <article class="footer-article">
+            <h5 class="footer-column">Help</h5>
+            <p>Get Help Order Status Shipping and Delivery Returns Order Cancellation Payment Options Gift Card Balance Contact Us</p>
+        </article>
+        <article class="footer-article">
+            <h5 class="footer-column">Company</h5>
+            <p>About Nike News Careers Investors Purpose Sustainability Accessibility</p>
+        </article>
+        <article class="footer-article">
+            <h5 class="footer-column">Promotions &amp; Discounts</h5>
+            <p>Student Military Teacher First Responders &amp; Medical Professionals Birthday</p>
+        </article>
+        <article class="footer-article">
+            <p class="footer-column">United states</p>
+        </article>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="cart-store.js"></script>
+    <script src="cart.js"></script>
+</body>
+</html>

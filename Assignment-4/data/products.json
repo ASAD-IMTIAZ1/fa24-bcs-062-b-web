@@ -1,0 +1,14 @@
+[
+  { "id": 1, "name": "Nike Air Max Pulse", "category": "Shoes", "categoryLabel": "Men's Shoes", "gender": "Men", "description": "Everyday comfort and style", "price": 120, "image": "images/shoe1.jpg", "tag": "Best Seller" },
+  { "id": 2, "name": "Nike Zoom Runner", "category": "Shoes", "categoryLabel": "Women's Shoes", "gender": "Women", "description": "Lightweight running shoes", "price": 95, "image": "images/shoe2.jpg", "tag": "Popular" },
+  { "id": 3, "name": "Nike Sportswear Hoodie", "category": "Clothing", "categoryLabel": "Men's Clothing", "gender": "Men", "description": "Soft fleece pullover", "price": 75, "image": "images/shopmens.jpg", "tag": "" },
+  { "id": 4, "name": "Nike Heritage Backpack", "category": "Accessories", "categoryLabel": "Accessories", "gender": "Unisex", "description": "Everyday storage and style", "price": 55, "image": "images/feature1.jpg", "tag": "New" },
+  { "id": 5, "name": "Nike Dri-FIT Leggings", "category": "Clothing", "categoryLabel": "Women's Clothing", "gender": "Women", "description": "Comfortable training wear", "price": 65, "image": "images/shopwomen.jpg", "tag": "" },
+  { "id": 6, "name": "Nike Training Football", "category": "Equipment", "categoryLabel": "Sports Equipment", "gender": "Unisex", "description": "Durable everyday football", "price": 35, "image": "images/barcola.webp", "tag": "" },
+  { "id": 7, "name": "Nike Everyday Socks", "category": "Accessories", "categoryLabel": "Accessories", "gender": "Unisex", "description": "Cushioned crew socks", "price": 25, "image": "images/feature2.jpg", "tag": "Best Seller" },
+  { "id": 8, "name": "Nike Court Vision Low", "category": "Shoes", "categoryLabel": "Men's Shoes", "gender": "Men", "description": "Classic court-inspired style", "price": 85, "image": "images/shoe3.jpg", "tag": "" },
+  { "id": 9, "name": "Nike Training T-Shirt", "category": "Clothing", "categoryLabel": "Women's Clothing", "gender": "Women", "description": "Breathable everyday comfort", "price": 40, "image": "images/shoplifestyle.jpg", "tag": "" },
+  { "id": 10, "name": "Nike Sports Water Bottle", "category": "Accessories", "categoryLabel": "Accessories", "gender": "Unisex", "description": "Reusable sports bottle", "price": 20, "image": "images/grid1.jpg", "tag": "" },
+  { "id": 11, "name": "Nike Club Joggers", "category": "Clothing", "categoryLabel": "Men's Clothing", "gender": "Men", "description": "Relaxed fit fleece pants", "price": 70, "image": "images/cleatview1.jpg", "tag": "New" },
+  { "id": 12, "name": "Nike Gym Duffel Bag", "category": "Accessories", "categoryLabel": "Accessories", "gender": "Unisex", "description": "Spacious training bag", "price": 60, "image": "images/grid3.jpg", "tag": "" }
+]
