@@ -34,14 +34,22 @@ cartItems.addEventListener('input', function (event) {
     if (!event.target.classList.contains('quantity-input')) return;
     const quantity = parseInt(event.target.value, 10);
     if (Number.isNaN(quantity) || quantity < 1) return;
-    CartStore.setQuantity(Number(event.target.dataset.id), quantity);
+    CartStore.setQuantity(event.target.dataset.id, quantity);
+    renderCart();
+});
+
+cartItems.addEventListener('change', function (event) {
+    if (!event.target.classList.contains('quantity-input')) return;
+    const quantity = parseInt(event.target.value, 10);
+    if (Number.isNaN(quantity) || quantity < 1) return;
+    CartStore.setQuantity(event.target.dataset.id, quantity);
     renderCart();
 });
 
 cartItems.addEventListener('click', function (event) {
     const button = event.target.closest('.remove-item');
     if (!button) return;
-    CartStore.remove(Number(button.dataset.id));
+    CartStore.remove(button.dataset.id);
     renderCart();
 });
 

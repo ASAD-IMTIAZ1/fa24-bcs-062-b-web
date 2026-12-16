@@ -33,7 +33,12 @@
                 <input class="form-control search-input" type="search" placeholder="Search" aria-label="Search">
             </form>
 
-            <a class="cart-link" href="cart.html" aria-label="View shopping cart">Cart (<span id="cart-count">0</span>)</a>
+            <a class="cart-link" href="cart.html" aria-label="View shopping cart">
+                <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 7V6a6 6 0 0 1 12 0v1h3l-1 14H4L3 7h3Zm2 0h8V6a4 4 0 0 0-8 0v1Z" fill="currentColor"/>
+                </svg>
+                <span id="cart-count">0</span>
+            </a>
 
             <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>

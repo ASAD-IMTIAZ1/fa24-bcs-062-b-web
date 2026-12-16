@@ -37,7 +37,7 @@ const CartStore = (function () {
 
     function setQuantity(id, quantity) {
         cart = cart.map(function (item) {
-            if (item.id === id) {
+            if (String(item.id) === String(id)) {
                 return Object.assign({}, item, { quantity: Math.max(1, quantity) });
             }
             return item;
@@ -46,7 +46,7 @@ const CartStore = (function () {
     }
 
     function remove(id) {
-        cart = cart.filter(function (item) { return item.id !== id; });
+        cart = cart.filter(function (item) { return String(item.id) !== String(id); });
         save();
     }
 
