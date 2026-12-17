@@ -20,13 +20,13 @@ function renderProducts(items) {
         const tag = product.tag ? `<span class="tag">${product.tag}</span>` : '';
         return `
             <article class="product-card">
-                <div class="product-image">
+                <a class="product-link product-image" href="product.html?id=${product.id}">
                     <img src="${product.image}" alt="${product.name}">
                     ${tag}
-                </div>
+                </a>
                 <div class="product-info">
                     <p class="product-category">${product.categoryLabel}</p>
-                    <h3>${product.name}</h3>
+                    <h3><a class="product-link" href="product.html?id=${product.id}">${product.name}</a></h3>
                     <p class="product-description">${product.description}</p>
                     <p class="product-price">$${product.price}</p>
                     <button type="button" class="add-to-cart" data-product-id="${product.id}">Add to Cart</button>
@@ -54,6 +54,8 @@ function applyFilters() {
     renderProducts(filtered);
 }
 
+
+//adding event listener
 productGrid.addEventListener('click', function (event) {
     const button = event.target.closest('.add-to-cart');
     if (!button) return;

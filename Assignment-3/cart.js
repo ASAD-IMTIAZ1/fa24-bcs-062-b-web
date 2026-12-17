@@ -2,6 +2,8 @@ const cartItems = document.getElementById('cart-items');
 const cartTotal = document.getElementById('cart-total');
 const checkoutForm = document.getElementById('checkout-form');
 
+
+
 function renderCart() {
     const items = CartStore.getItems();
 

@@ -1,3 +1,4 @@
+//cart updation and storage
 const CartStore = (function () {
     let cart = [];
 

@@ -288,6 +288,15 @@ main {
 }
 
 /* Cart and catalogue controls */
+.product-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-image.product-link {
+    display: flex;
+}
+
 .cart-link {
     display: inline-flex;
     align-items: center;
