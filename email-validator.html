@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drill 3: Real-Time Email Validation</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f5f5f7;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      padding: 1.5rem;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.65rem 0.75rem;
+      font-size: 1rem;
+      border: 2px solid #d1d5db;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input.valid {
+      border-color: #16a34a;
+    }
+    input.invalid {
+      border-color: #dc2626;
+    }
+    #feedback {
+      min-height: 1.25rem;
+      margin: 0.5rem 0 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    #feedback.valid {
+      color: #16a34a;
+    }
+    #feedback.invalid {
+      color: #dc2626;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <label for="email">Email Address</label>
+    <input
+      id="email"
+      type="email"
+      placeholder="name@example.com"
+      autocomplete="off"
+      aria-describedby="feedback"
+    />
+    <p id="feedback" aria-live="polite"></p>
+  </main>
+
+  <script src="email-validator.js"></script>
+</body>
+</html>
