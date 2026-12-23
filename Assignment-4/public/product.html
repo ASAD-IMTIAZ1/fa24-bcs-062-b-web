@@ -6,6 +6,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
           rel="stylesheet">
     <link href="productstyles.css" rel="stylesheet">
+    <link href="auth.css" rel="stylesheet">
     <title>Soccer Shoes</title>
 </head>
 <body>
@@ -70,6 +71,7 @@
                 </svg>
                 <span id="cart-count">0</span>
             </a>
+            <div id="auth-nav" class="auth-nav"></div>
 
             <!-- Mobile hamburger -->
             <button class="navbar-toggler ms-2"
@@ -105,9 +107,10 @@
     <!-- RIGHT: info panel (sticky) -->
 
     <section class="info">
-      <h1>Apex Striker Elite</h1>
-      <h2>Firm-Ground Soccer Cleats</h2>
-      <p class="price">$270</p>
+      <h1 id="product-name">Apex Striker Elite</h1>
+      <h2 id="product-category">Firm-Ground Soccer Cleats</h2>
+      <p class="price" id="product-price">$270</p>
+      <p id="product-error" class="error" aria-live="polite"></p>
  
       <!-- Fit toggle -->
       <h3>Select Fit</h3>
@@ -154,7 +157,7 @@
       <button class="btn-primary" id="add-to-bag">Add to Bag</button>
       <button class="btn-secondary">Favorite &#9825;</button>
  
-      <p class="blurb">
+      <p class="blurb" id="product-description">
         Built for sharp strikes and fast cuts, the Apex Striker Elite pairs a
         textured striking surface with a circular traction plate.
       </p>
@@ -268,6 +271,7 @@
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="auth.js"></script>
     <script src="cart-store.js"></script>
     <script src="product.js"></script>
 </body>

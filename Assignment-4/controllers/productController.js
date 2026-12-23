@@ -1,5 +1,6 @@
 const Product = require('../models/Product');
 
+// Get all products
 async function getAllProducts(req, res) {
     try {
         const products = await Product.find();
@@ -9,9 +10,8 @@ async function getAllProducts(req, res) {
             count: products.length,
             products: products
         });
-    } catch (error) {
-        console.error(error);
 
+    } catch (error) {
         res.status(500).json({
             success: false,
             message: 'Failed to retrieve products'
@@ -19,6 +19,7 @@ async function getAllProducts(req, res) {
     }
 }
 
+// Get one product by ID
 async function getProductById(req, res) {
     try {
         const product = await Product.findById(req.params.id);
@@ -34,6 +35,7 @@ async function getProductById(req, res) {
             success: true,
             product: product
         });
+
     } catch (error) {
         if (error.name === 'CastError') {
             return res.status(400).json({
@@ -41,8 +43,6 @@ async function getProductById(req, res) {
                 message: 'Invalid product ID'
             });
         }
-
-        console.error(error);
 
         res.status(500).json({
             success: false,

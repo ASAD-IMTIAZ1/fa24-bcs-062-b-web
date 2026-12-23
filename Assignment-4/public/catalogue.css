@@ -270,6 +270,15 @@ main {
     margin: 5px 0;
 }
 
+.product-detail-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-detail-link:hover {
+    text-decoration: underline;
+}
+
 .product-category {
     font-size: 14px;
     color: #757575;
@@ -456,6 +465,10 @@ main {
     min-height: 20px;
     margin-top: 10px;
     color: #16743a;
+}
+
+.form-success.error {
+    color: #b00020;
 }
 
 .empty-cart {

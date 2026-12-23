@@ -20,12 +20,13 @@ const CartStore = (function () {
     }
 
     function add(product) {
-        const existing = cart.find(function (item) { return item.id === product.id; });
+        const id = String(product.id);
+        const existing = cart.find(function (item) { return String(item.id) === id; });
         if (existing) {
             existing.quantity += 1;
         } else {
             cart.push({
-                id: product.id,
+                id: id,
                 name: product.name,
                 price: product.price,
                 image: product.image,
@@ -38,7 +39,8 @@ const CartStore = (function () {
     function setQuantity(id, quantity) {
         cart = cart.map(function (item) {
             if (String(item.id) === String(id)) {
-                return Object.assign({}, item, { quantity: Math.max(1, quantity) });
+                const safeQuantity = Math.min(99, Math.max(1, Math.floor(quantity)));
+                return Object.assign({}, item, { quantity: safeQuantity });
             }
             return item;
         });

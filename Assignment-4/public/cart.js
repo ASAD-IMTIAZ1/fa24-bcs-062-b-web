@@ -53,7 +53,7 @@ cartItems.addEventListener('click', function (event) {
     renderCart();
 });
 
-checkoutForm.addEventListener('submit', function (event) {
+checkoutForm.addEventListener('submit', async function (event) {
     event.preventDefault();
 
     const name = document.getElementById('customer-name').value.trim();
@@ -87,18 +87,75 @@ checkoutForm.addEventListener('submit', function (event) {
     }
 
     if (CartStore.getItems().length === 0) {
-        document.getElementById('checkout-success').textContent = 'Your cart is empty. Add an item before checkout.';
+        const message = document.getElementById('checkout-success');
+        message.textContent = 'Your cart is empty. Add an item before checkout.';
+        message.classList.add('error');
         valid = false;
     } else {
-        document.getElementById('checkout-success').textContent = '';
+        const message = document.getElementById('checkout-success');
+        message.textContent = '';
+        message.classList.remove('error');
     }
 
     if (!valid) return;
 
-    document.getElementById('checkout-success').textContent = 'Order placed successfully!';
-    CartStore.clear();
-    checkoutForm.reset();
-    renderCart();
+    if (!Auth.getToken()) {
+        Auth.redirectToLogin();
+        return;
+    }
+
+    const submitButton = checkoutForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    const checkoutMessage = document.getElementById('checkout-success');
+    checkoutMessage.textContent = 'Submitting order...';
+    checkoutMessage.classList.remove('error');
+
+    const items = CartStore.getItems().map(function (item) {
+        return {
+            productId: String(item.id),
+            quantity: Number(item.quantity)
+        };
+    });
+
+    try {
+        const response = await Auth.authenticatedFetch('/api/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                items: items,
+                shippingInfo: {
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    address: address
+                }
+            })
+        });
+        const data = await response.json();
+
+        if (response.status === 401) {
+            Auth.redirectToLogin();
+            return;
+        }
+
+        if (!response.ok) {
+            checkoutMessage.textContent = data.message || 'Unable to place the order.';
+            checkoutMessage.classList.add('error');
+            return;
+        }
+
+        CartStore.clear();
+        checkoutForm.reset();
+        renderCart();
+        checkoutMessage.textContent = `Order placed successfully! Order #${data.order._id}`;
+        checkoutMessage.classList.remove('error');
+    } catch (error) {
+        checkoutMessage.textContent =
+            'Unable to connect to the server. Your cart has been preserved.';
+        checkoutMessage.classList.add('error');
+    } finally {
+        submitButton.disabled = false;
+    }
 });
 
 renderCart();

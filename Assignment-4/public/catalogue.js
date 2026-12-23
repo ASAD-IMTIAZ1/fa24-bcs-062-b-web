@@ -15,7 +15,12 @@ async function loadProducts() {
 
         const data = await response.json();
 
-        products = data.products;
+        products = data.products.map(function (product) {
+            return {
+                ...product,
+                id: String(product.id)
+            };
+        });
 
         renderProducts(products);
 
@@ -34,12 +39,14 @@ function renderProducts(items) {
         return `
             <article class="product-card">
                 <div class="product-image">
-                    <img src="${product.image}" alt="${product.name}">
+                    <a class="product-detail-link" href="product.html?id=${encodeURIComponent(product.id)}">
+                        <img src="${product.image}" alt="${product.name}">
+                    </a>
                     ${tag}
                 </div>
                 <div class="product-info">
                     <p class="product-category">${product.categoryLabel}</p>
-                    <h3>${product.name}</h3>
+                    <h3><a class="product-detail-link" href="product.html?id=${encodeURIComponent(product.id)}">${product.name}</a></h3>
                     <p class="product-description">${product.description}</p>
                     <p class="product-price">$${product.price}</p>
                     <button type="button" class="add-to-cart" data-product-id="${product.id}">Add to Cart</button>
@@ -71,8 +78,8 @@ productGrid.addEventListener('click', function (event) {
     const button = event.target.closest('.add-to-cart');
     if (!button) return;
 
-    const id = button.dataset.productId;
-    const product = products.find(function (item) { return item.id === id; });
+    const id = String(button.dataset.productId);
+    const product = products.find(function (item) { return String(item.id) === id; });
     if (!product) return;
 
     CartStore.add(product);
