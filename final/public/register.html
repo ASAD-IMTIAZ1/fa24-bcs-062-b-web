@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Nike Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="catalogue.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container-fluid navbar-main-div">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/nike-4-logo-svgrepo-com.svg" alt="Nike logo" id="NavLogo">
+            </a>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="catalogue.html">Shop</a></li>
+                </ul>
+            </div>
+            <a class="cart-link" href="cart.html" aria-label="View shopping cart">
+                <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 7V6a6 6 0 0 1 12 0v1h3l-1 14H4L3 7h3Zm2 0h8V6a4 4 0 0 0-8 0v1Z" fill="currentColor"/>
+                </svg>
+                <span id="cart-count">0</span>
+            </a>
+            <div id="auth-nav" class="auth-nav"></div>
+        </div>
+    </nav>
+
+    <main class="auth-page">
+        <section class="auth-card">
+            <h1>Create Account</h1>
+            <p>Register to save your account and place an order.</p>
+            <form id="register-form" class="auth-form">
+                <label for="register-name">Name</label>
+                <input id="register-name" name="name" type="text" autocomplete="name" required>
+
+                <label for="register-email">Email</label>
+                <input id="register-email" name="email" type="email" autocomplete="email" required>
+
+                <label for="register-password">Password</label>
+                <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+
+                <button type="submit" class="auth-submit">Register</button>
+            </form>
+            <p id="register-message" class="auth-message" aria-live="polite"></p>
+            <p class="auth-switch">Already have an account? <a href="login.html">Login</a></p>
+        </section>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="cart-store.js"></script>
+    <script src="register.js"></script>
+</body>
+</html>

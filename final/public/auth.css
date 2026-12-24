@@ -1,0 +1,115 @@
+.auth-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 14px;
+    white-space: nowrap;
+}
+
+.auth-link {
+    border: 0;
+    background: transparent;
+    color: #111;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.auth-link:hover {
+    text-decoration: underline;
+}
+
+.auth-greeting {
+    color: #555;
+    font-size: 13px;
+}
+
+.auth-page {
+    min-height: 70vh;
+    display: grid;
+    place-items: center;
+    padding: 48px 16px;
+}
+
+.auth-card {
+    width: min(100%, 460px);
+    border: 1px solid #ddd;
+    padding: 32px;
+    background: #fff;
+}
+
+.auth-card h1 {
+    margin-bottom: 8px;
+    font-size: 30px;
+}
+
+.auth-card p {
+    color: #666;
+}
+
+.auth-form {
+    display: grid;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.auth-form label {
+    font-weight: 600;
+}
+
+.auth-form input {
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 11px;
+}
+
+.auth-submit {
+    border: 0;
+    border-radius: 25px;
+    background: #111;
+    color: #fff;
+    padding: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-submit:hover {
+    background: #3a3a3a;
+}
+
+.auth-message {
+    min-height: 22px;
+    margin-top: 12px;
+    color: #b00020;
+}
+
+.auth-message.success {
+    color: #16743a;
+}
+
+.auth-switch {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.auth-switch a {
+    color: #111;
+    font-weight: 600;
+}
+
+@media (max-width: 662px) {
+    .auth-nav {
+        margin-left: auto;
+        gap: 8px;
+    }
+
+    .auth-greeting {
+        display: none;
+    }
+
+    .auth-card {
+        padding: 24px;
+    }
+}
