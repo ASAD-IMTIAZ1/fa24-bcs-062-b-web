@@ -29,7 +29,14 @@ router.get('/products/:id', async function (req, res, next) {
             });
         }
 
-        return res.render('product', { product: product });
+        const relatedProducts = await Product.find({
+            _id: { $ne: product._id }
+        }).limit(6);
+
+        return res.render('product', {
+            product: product,
+            relatedProducts: relatedProducts
+        });
     } catch (error) {
         return next(error);
     }

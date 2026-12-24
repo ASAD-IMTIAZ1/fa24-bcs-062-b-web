@@ -143,12 +143,15 @@
     <section class="carousel-section">
         <h2>You Might Also Like</h2>
         <div class="carousel">
-            <a class="mini" href="#"><img src="/images/shoplifestyle.jpg" alt=""><p>Apex Striker Pro</p><span>$160</span></a>
-            <a class="mini" href="#"><img src="/images/grid3.jpg" alt=""><p>Apex Striker Academy</p><span>$95</span></a>
-            <a class="mini" href="#"><img src="/images/nikesoccerimg.jpg" alt=""><p>Apex Sprint Club</p><span>$70</span></a>
-            <a class="mini" href="#"><img src="/images/shoe1.jpg" alt=""><p>Apex Control Elite</p><span>$250</span></a>
-            <a class="mini" href="#"><img src="/images/shoe3.jpg" alt=""><p>Apex Turf Low</p><span>$105</span></a>
-            <a class="mini" href="#"><img src="/images/cleatview4.jpg" alt=""><p>Apex Indoor Club</p><span>$60</span></a>
+            <% relatedProducts.forEach(function (relatedProduct) { %>
+                <a class="mini"
+                   href="/products/<%= relatedProduct._id %>">
+                    <img src="/<%= relatedProduct.image %>"
+                         alt="<%= relatedProduct.name %>">
+                    <p><%= relatedProduct.name %></p>
+                    <span>$<%= relatedProduct.price.toFixed(2) %></span>
+                </a>
+            <% }); %>
         </div>
     </section>
 
