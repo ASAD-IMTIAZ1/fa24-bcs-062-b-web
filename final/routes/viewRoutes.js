@@ -3,15 +3,9 @@ const mongoose = require('mongoose');
 
 const router = express.Router();
 const Product = require('../models/Product');
+const { renderHome } = require('../controllers/viewController');
 
-router.get('/', async function (req, res, next) {
-    try {
-        const products = await Product.find();
-        res.render('index', { products: products });
-    } catch (error) {
-        next(error);
-    }
-});
+router.get('/', renderHome);
 
 router.get('/products/:id', async function (req, res, next) {
     if (!mongoose.isValidObjectId(req.params.id)) {

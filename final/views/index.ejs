@@ -50,16 +50,51 @@
     </section>
 
     <section class="store-products" aria-labelledby="store-products-heading">
+        <form class="product-search-form" method="GET" action="/">
+            <label for="product-search">Search products</label>
+            <input id="product-search"
+                   name="q"
+                   type="search"
+                   value="<%= q %>"
+                   placeholder="Search by product name">
+
+            <label for="category-filter">Category</label>
+            <select id="category-filter" name="category">
+                <option value="">All categories</option>
+                <% categories.forEach(function (categoryName) { %>
+                    <option value="<%= categoryName %>"
+                            <%= categoryName === category ? 'selected' : '' %>>
+                        <%= categoryName %>
+                    </option>
+                <% }); %>
+            </select>
+
+            <label for="sort-products">Sort</label>
+            <select id="sort-products" name="sort">
+                <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+                <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: Low to High</option>
+                <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: High to Low</option>
+            </select>
+
+            <button type="submit">Search</button>
+        </form>
+
         <div class="page-heading">
             <div>
                 <h1 id="store-products-heading">Shop Nike</h1>
                 <p>Explore our collection of Nike products.</p>
             </div>
-            <span class="product-count"><%= products.length %> Products</span>
+            <span class="product-count">
+                Showing <%= products.length %> of <%= totalProducts %> products
+            </span>
         </div>
 
-        <% if (products.length === 0) { %>
-            <p class="empty-products">No products available</p>
+        <% if (totalProducts === 0) { %>
+            <p class="empty-products">
+                <%= collectionCount === 0 && !activeFilters
+                    ? 'No products available'
+                    : 'No products match your search' %>
+            </p>
         <% } else { %>
             <div class="product-grid">
                 <% products.forEach(function (product) { %>
@@ -72,6 +107,11 @@
                             </a>
                             <% if (product.tag) { %>
                                 <span class="tag"><%= product.tag %></span>
+                            <% } %>
+                            <% if (product.stock === 0) { %>
+                                <span class="stock-label stock-out">Out of stock</span>
+                            <% } else if (product.stock > 0 && product.stock < lowStockThreshold) { %>
+                                <span class="stock-label stock-low">Low stock</span>
                             <% } %>
                         </div>
                         <div class="product-info">
@@ -86,6 +126,31 @@
                     </article>
                 <% }); %>
             </div>
+
+            <% if (totalPages > 1) { %>
+                <nav class="pagination" aria-label="Product pages">
+                    <% if (page > 1) { %>
+                        <a href="<%= paginationUrl(page - 1) %>">Previous</a>
+                    <% } else { %>
+                        <span aria-disabled="true">Previous</span>
+                    <% } %>
+
+                    <% paginationPages.forEach(function (pageNumber) { %>
+                        <% if (pageNumber === page) { %>
+                            <span class="current-page"
+                                  aria-current="page"><%= pageNumber %></span>
+                        <% } else { %>
+                            <a href="<%= paginationUrl(pageNumber) %>"><%= pageNumber %></a>
+                        <% } %>
+                    <% }); %>
+
+                    <% if (page < totalPages) { %>
+                        <a href="<%= paginationUrl(page + 1) %>">Next</a>
+                    <% } else { %>
+                        <span aria-disabled="true">Next</span>
+                    <% } %>
+                </nav>
+            <% } %>
         <% } %>
     </section>
 

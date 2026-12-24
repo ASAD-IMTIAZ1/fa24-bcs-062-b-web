@@ -606,6 +606,28 @@ a.featured-card {
     font-weight: 600;
 }
 
+.stock-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 10px;
+    border-radius: 3px;
+    color: #111;
+    background: #fff;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.stock-low {
+    color: #8a4b00;
+    background: #fff4d6;
+}
+
+.stock-out {
+    color: #fff;
+    background: #111;
+}
+
 .product-info {
     padding-top: 13px;
 }
@@ -645,6 +667,69 @@ a.featured-card {
 .empty-products {
     padding: 40px 0;
     color: #777;
+}
+
+.product-search-form {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) repeat(2, minmax(150px, 1fr)) auto;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 30px;
+}
+
+.product-search-form label {
+    grid-row: 1;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.product-search-form input,
+.product-search-form select {
+    min-height: 42px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 9px 12px;
+    background: #fff;
+}
+
+.product-search-form button {
+    min-height: 42px;
+    border: 0;
+    border-radius: 25px;
+    padding: 9px 20px;
+    background: #111;
+    color: #fff;
+    font-weight: 600;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 40px;
+}
+
+.pagination a,
+.pagination span {
+    min-width: 38px;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    color: #111;
+    text-align: center;
+    text-decoration: none;
+}
+
+.pagination .current-page {
+    border-color: #111;
+    background: #111;
+    color: #fff;
+}
+
+.pagination span[aria-disabled="true"] {
+    color: #999;
 }
 
 .error-page {
@@ -687,6 +772,14 @@ a.featured-card {
     .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 28px 10px;
+    }
+
+    .product-search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .product-search-form label {
+        grid-row: auto;
     }
 
     .product-info h3 {
