@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link href="/productstyles.css" rel="stylesheet">
+    <link href="/auth.css" rel="stylesheet">
+    <title><%= product.name %> | Nike Store</title>
+</head>
+<body>
+
+    <%- include('partials/header') %>
+
+    <div class="promo">Members: Free Shipping on Orders $50+</div>
+
+    <main class="product"
+          data-product-id="<%= product._id %>"
+          data-product-name="<%= product.name %>"
+          data-product-price="<%= product.price %>"
+          data-product-image="/<%= product.image %>">
+        <section class="gallery">
+            <img id="main-image"
+                 src="/<%= product.image %>"
+                 alt="<%= product.name %>">
+            <div class="thumbs">
+                <img class="thumb active"
+                     src="/<%= product.image %>"
+                     data-full=""
+                     alt="<%= product.name %>">
+                <img class="thumb" src="/images/cleatview2.jpg" data-full="https://placehold.co/800x800/dddddd/111111?text=Cleat+View+2" alt="View 2">
+                <img class="thumb" src="/images/cleatview3.jpg" data-full="https://placehold.co/800x800/cccccc/111111?text=Cleat+View+3" alt="View 3">
+                <img class="thumb" src="/images/cleatview4.jpg" data-full="https://placehold.co/800x800/bbbbbb/111111?text=Cleat+View+4" alt="View 4">
+            </div>
+        </section>
+
+        <section class="info">
+            <h1 id="product-name"><%= product.name %></h1>
+            <h2 id="product-category"><%= product.category %></h2>
+            <p class="price" id="product-price">$<%= product.price.toFixed(2) %></p>
+            <p class="stock-status">
+                <%= product.stock > 0 ? 'In stock' : 'Out of stock' %>
+            </p>
+            <p id="product-error" class="error" aria-live="polite"></p>
+
+            <h3>Select Fit</h3>
+            <div class="toggle-group" id="fit-group">
+                <button class="toggle selected">Firm Ground</button>
+                <button class="toggle">Artificial Grass</button>
+            </div>
+
+            <h3>Colors</h3>
+            <div class="swatches" id="color-group">
+                <button class="swatch selected" style="background:#111" aria-label="Black"></button>
+                <button class="swatch" style="background:#d6283c" aria-label="Crimson"></button>
+                <button class="swatch" style="background:#2f6fe0" aria-label="Blue"></button>
+                <button class="swatch" style="background:#f2f2f2" aria-label="White"></button>
+            </div>
+
+            <div class="size-header">
+                <h3>Select Size</h3>
+                <a href="">Size Guide</a>
+            </div>
+            <div class="sizes" id="size-group">
+                <button class="size">M 4 / W 5.5</button>
+                <button class="size">M 4.5 / W 6</button>
+                <button class="size">M 5 / W 6.5</button>
+                <button class="size">M 5.5 / W 7</button>
+                <button class="size" disabled>M 6 / W 7.5</button>
+                <button class="size">M 6.5 / W 8</button>
+                <button class="size">M 7 / W 8.5</button>
+                <button class="size">M 7.5 / W 9</button>
+                <button class="size">M 8 / W 9.5</button>
+            </div>
+
+            <p id="size-error" class="error" hidden>Please select a size.</p>
+
+            <button class="btn-primary" id="add-to-bag">Add to Bag</button>
+            <button class="btn-secondary">Favorite &#9825;</button>
+
+            <p class="blurb" id="product-description"><%= product.description %></p>
+            <ul class="meta">
+                <li>Shown: Black</li>
+                <li>Style: APX-1001</li>
+            </ul>
+
+            <details open>
+                <summary>Product Details</summary>
+                <ul>
+                    <li>For use on dry, natural-grass fields</li>
+                    <li>Cushioned sockliner</li>
+                    <li>Textured upper for ball control</li>
+                </ul>
+            </details>
+            <details>
+                <summary>Shipping &amp; Returns</summary>
+                <p>Free standard shipping on orders $50+ and free 60-day returns for members.</p>
+            </details>
+            <details>
+                <summary>Reviews (0)</summary>
+                <p>No reviews yet. Be the first to review this product.</p>
+            </details>
+        </section>
+    </main>
+
+    <section class="features">
+        <h2>Features That Perform</h2>
+        <div class="cards">
+            <article class="card">
+                <img src="/images/feature1.jpg" alt="">
+                <h3>Touch for Clean Strikes</h3>
+                <p>A textured striking area gives you a grippy, soft feel.</p>
+            </article>
+            <article class="card">
+                <img src="/images/feature2.jpg" alt="">
+                <h3>Rotational Traction</h3>
+                <p>A circular stud pattern helps you plant and pivot.</p>
+            </article>
+            <article class="card">
+                <img src="/images/shoe3.jpg" alt="">
+                <h3>Natural Fit</h3>
+                <p>An updated frame molds to your foot for a closer feel.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="banner">
+        <img src="/images/barcola.webp" alt="">
+        <div class="banner-text">
+            <h2>&ldquo;There&rsquo;s not just one way to beat a defender.&rdquo;</h2>
+            <p>Alex Moreno, Forward</p>
+        </div>
+    </section>
+
+    <section class="specs">
+        <div><span>Advantage</span><strong>Precision</strong></div>
+        <div><span>Fit</span><strong>Natural</strong></div>
+        <div><span>Designed For</span><strong>Firm Ground</strong></div>
+        <div><span>Tier</span><strong>Elite</strong></div>
+    </section>
+
+    <section class="carousel-section">
+        <h2>You Might Also Like</h2>
+        <div class="carousel">
+            <a class="mini" href="#"><img src="/images/shoplifestyle.jpg" alt=""><p>Apex Striker Pro</p><span>$160</span></a>
+            <a class="mini" href="#"><img src="/images/grid3.jpg" alt=""><p>Apex Striker Academy</p><span>$95</span></a>
+            <a class="mini" href="#"><img src="/images/nikesoccerimg.jpg" alt=""><p>Apex Sprint Club</p><span>$70</span></a>
+            <a class="mini" href="#"><img src="/images/shoe1.jpg" alt=""><p>Apex Control Elite</p><span>$250</span></a>
+            <a class="mini" href="#"><img src="/images/shoe3.jpg" alt=""><p>Apex Turf Low</p><span>$105</span></a>
+            <a class="mini" href="#"><img src="/images/cleatview4.jpg" alt=""><p>Apex Indoor Club</p><span>$60</span></a>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="/auth.js"></script>
+    <script src="/cart-store.js"></script>
+    <script src="/product.js"></script>
+</body>
+</html>

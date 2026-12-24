@@ -104,6 +104,12 @@
 .price {
     font-size: 18px; font-weight: 500; margin: 0;
 }
+
+.stock-status {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 8px 0 0;
+}
  
 
 /* fit buttons */

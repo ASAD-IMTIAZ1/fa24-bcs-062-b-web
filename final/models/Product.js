@@ -8,11 +8,14 @@ const productSchema = new mongoose.Schema({
     },
     name: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     },
     category: {
         type: String,
-        required: true
+        required: true,
+        trim: true,
+        enum: ['Shoes', 'Clothing', 'Accessories', 'Equipment']
     },
     categoryLabel: {
         type: String,
@@ -35,10 +38,17 @@ const productSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    stock: {
+        type: Number,
+        min: 0,
+        default: 10
+    },
     tag: {
         type: String,
         default: ''
     }
+}, {
+    timestamps: true
 });
 
 // Return MongoDB's _id as a simple id field in API responses

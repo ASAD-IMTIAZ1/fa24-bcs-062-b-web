@@ -537,6 +537,169 @@ a.featured-card {
     }
 }
 
+.store-products {
+    padding: 35px 5%;
+}
+
+.store-products .page-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.store-products .page-heading h1 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.store-products .page-heading p,
+.product-count {
+    color: #666;
+    font-size: 14px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 40px;
+}
+
+.product-card {
+    min-width: 0;
+    cursor: pointer;
+}
+
+.product-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #f1f1f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 13px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-image:hover {
+    background: #e9e9e9;
+}
+
+.tag {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: white;
+    color: #111;
+    padding: 6px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.product-info {
+    padding-top: 13px;
+}
+
+.product-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 5px 0;
+}
+
+.product-detail-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-detail-link:hover {
+    text-decoration: underline;
+}
+
+.product-category {
+    font-size: 14px;
+    color: #757575;
+}
+
+.product-description {
+    font-size: 13px;
+    color: #757575;
+    margin: 7px 0;
+}
+
+.product-price {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.empty-products {
+    padding: 40px 0;
+    color: #777;
+}
+
+.error-page {
+    max-width: 760px;
+    margin: 80px auto;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.error-page h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 12px;
+}
+
+.error-page p {
+    color: #666;
+    margin-bottom: 24px;
+}
+
+.error-page a {
+    color: #111;
+    font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 662px) {
+    .store-products {
+        padding: 25px 4%;
+    }
+
+    .store-products .page-heading h1 {
+        font-size: 26px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 10px;
+    }
+
+    .product-info h3 {
+        font-size: 14px;
+    }
+
+    .product-category,
+    .product-description,
+    .product-price {
+        font-size: 12px;
+    }
+}
+
     /*Custom font*/
   @font-face {
     font-family: "Helvetica Now Text Medium";

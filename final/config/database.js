@@ -1,5 +1,11 @@
 
+const path = require('path');
 const mongoose = require('mongoose');
+
+require('dotenv').config({
+    path: path.join(__dirname, '..', '.env'),
+    quiet: true
+});
 
 async function connectDB() {
     const mongoURI = process.env.MONGO_URI;
@@ -9,7 +15,7 @@ async function connectDB() {
     }
 
     await mongoose.connect(mongoURI);
-    console.log('MongoDB connected successfully');
+    console.log('Connected to MongoDB');
 }
 
 module.exports = connectDB;
