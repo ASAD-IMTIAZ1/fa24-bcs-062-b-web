@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Nike Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link href="/mainpage.css" rel="stylesheet">
+    <link href="/auth.css" rel="stylesheet">
+</head>
+<body>
+    <%- include('../partials/header') %>
+
+    <main class="auth-page">
+        <section class="auth-card">
+            <h1>Admin Login</h1>
+            <p>Enter the administrator password to continue.</p>
+
+            <% if (error) { %>
+                <p class="auth-message"><%= error %></p>
+            <% } %>
+
+            <form method="POST" action="/admin/login" class="auth-form">
+                <label for="admin-password">Password</label>
+                <input id="admin-password"
+                       name="password"
+                       type="password"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="submit" class="auth-submit">Login</button>
+            </form>
+        </section>
+    </main>
+
+    <%- include('../partials/footer') %>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            defer></script>
+    <script src="/auth.js"></script>
+    <script src="/cart-store.js"></script>
+</body>
+</html>

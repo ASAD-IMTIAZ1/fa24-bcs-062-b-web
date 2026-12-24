@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Products | Nike Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link href="/mainpage.css" rel="stylesheet">
+    <link href="/auth.css" rel="stylesheet">
+</head>
+<body>
+    <%- include('../partials/header') %>
+
+    <main class="admin-page">
+        <section class="admin-panel admin-products-panel">
+            <h1>Admin Products</h1>
+            <p>Manage the products shown in the storefront.</p>
+
+            <% if (success) { %>
+                <p class="admin-success"><%= success %></p>
+            <% } %>
+
+            <div class="admin-actions">
+                <a class="admin-create-link" href="/admin/products/new">Create new product</a>
+
+                <form method="POST" action="/admin/logout">
+                    <button type="submit" class="auth-submit">Logout</button>
+                </form>
+            </div>
+
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Category</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% products.forEach(function (product) { %>
+                            <tr>
+                                <td><%= product.name %></td>
+                                <td>$<%= product.price.toFixed(2) %></td>
+                                <td><%= product.category %></td>
+                                <td><%= product.stock %></td>
+                                <td>
+                                    <a href="/admin/products/<%= product._id %>/edit">Edit</a>
+                                    <form method="POST"
+                                          action="/admin/products/<%= product._id %>/delete">
+                                        <button type="submit">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <%- include('../partials/footer') %>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            defer></script>
+    <script src="/auth.js"></script>
+    <script src="/cart-store.js"></script>
+</body>
+</html>

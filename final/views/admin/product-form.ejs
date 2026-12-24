@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= isEditing ? 'Edit Product' : 'Create Product' %> | Nike Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <link href="/mainpage.css" rel="stylesheet">
+    <link href="/auth.css" rel="stylesheet">
+</head>
+<body>
+    <%- include('../partials/header') %>
+
+    <main class="admin-page">
+        <section class="admin-panel admin-form-panel">
+            <h1><%= isEditing ? 'Edit Product' : 'Create Product' %></h1>
+
+            <% if (errors.length > 0) { %>
+                <div class="admin-errors" role="alert">
+                    <% errors.forEach(function (error) { %>
+                        <p><%= error %></p>
+                    <% }); %>
+                </div>
+            <% } %>
+
+            <form method="POST" action="<%= action %>" class="admin-product-form">
+                <label for="product-name">Name</label>
+                <input id="product-name"
+                       name="name"
+                       type="text"
+                       value="<%= values.name %>"
+                       required>
+
+                <label for="product-price">Price</label>
+                <input id="product-price"
+                       name="price"
+                       type="number"
+                       step="0.01"
+                       min="0"
+                       value="<%= values.price %>"
+                       required>
+
+                <label for="product-category">Category</label>
+                <select id="product-category" name="category" required>
+                    <option value="">Select a category</option>
+                    <% categories.forEach(function (category) { %>
+                        <option value="<%= category %>"
+                                <%= category === values.category ? 'selected' : '' %>>
+                            <%= category %>
+                        </option>
+                    <% }); %>
+                </select>
+
+                <label for="product-image">Image</label>
+                <input id="product-image"
+                       name="image"
+                       type="text"
+                       value="<%= values.image %>"
+                       required>
+
+                <label for="product-description">Description</label>
+                <textarea id="product-description"
+                          name="description"
+                          rows="4"
+                          required><%= values.description %></textarea>
+
+                <label for="product-stock">Stock</label>
+                <input id="product-stock"
+                       name="stock"
+                       type="number"
+                       min="0"
+                       step="1"
+                       value="<%= values.stock %>"
+                       required>
+
+                <div class="admin-form-actions">
+                    <button type="submit" class="auth-submit"><%= submitLabel %></button>
+                    <a href="/admin/products">Cancel</a>
+                </div>
+            </form>
+
+            <form method="POST" action="/admin/logout" class="admin-logout-form">
+                <button type="submit" class="auth-submit">Logout</button>
+            </form>
+        </section>
+    </main>
+
+    <%- include('../partials/footer') %>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            defer></script>
+    <script src="/auth.js"></script>
+    <script src="/cart-store.js"></script>
+</body>
+</html>
